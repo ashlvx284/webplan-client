@@ -64,7 +64,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-stone-800 py-5 text-center text-xs text-stone-500">
-        © {new Date().getFullYear()} WedPlan. All rights reserved.
+        © 2026 WedPlan. All rights reserved.
       </div>
     </footer>
   );

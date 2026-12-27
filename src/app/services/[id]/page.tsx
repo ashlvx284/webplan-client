@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { MapPin, Tag, Star, Loader2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -10,7 +9,7 @@ import api from "@/lib/api";
 import { useAuth } from "@/components/AuthProvider";
 import type { Service } from "@/lib/types";
 
-export default function ServiceDetailsPage() {
+function ServiceDetailsContent() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
@@ -265,5 +264,19 @@ export default function ServiceDetailsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ServiceDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[60vh] items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-rose-600" />
+        </div>
+      }
+    >
+      <ServiceDetailsContent />
+    </Suspense>
   );
 }
